@@ -50,6 +50,7 @@
     <nav id="mobile-menu" class="mobile-menu" hidden aria-label="Main">
       <a href="#services">Services</a>
       <a href="#about">About</a>
+      <a href="#work">Our Work</a>
       <a href="#reviews">Reviews</a>
       <a href="#quote" class="btn">Get a Quote</a>
     </nav>
@@ -115,7 +116,7 @@
       </div>
     </section>
 
-    <!-- ============ TEAM + OUR WORK ============ -->
+    <!-- ============ TEAM ============ -->
     <section class="section" id="about">
       <div class="container team-row">
         <figure class="team-photo">
@@ -129,19 +130,46 @@
           <p>Hi! We're Payton and Seana — a local Ardmore duo who are passionate about creating clean, comfortable spaces. We take pride in our work and treat every home like our own.</p>
           <svg class="heart heart-loose" viewBox="0 0 120 100" aria-hidden="true"><path d="M60 92C30 72 8 52 10 30 12 12 32 4 46 12c7 4 11 10 14 18 3-9 8-16 17-19 16-5 33 5 32 24-1 22-22 40-47 58" /><path d="M14 40c-6 2-10 0-11-4" /></svg>
         </div>
+      </div>
+    </section>
 
-        <div class="work-panel">
-          <h2>Our Work</h2>
-          <!-- TODO: Add real before/after photos as assets/work/work-1.jpg … work-6.jpg.
-               Each tile shows a "Photo coming soon" placeholder until its file exists. -->
-          <div class="work-grid">
-            <div class="work-tile"><img src="assets/work/work-1.jpg" alt="Example of our cleaning work" loading="lazy" onerror="this.parentNode.classList.add('is-empty');this.remove()" /><span>Photo coming soon</span></div>
-            <div class="work-tile"><img src="assets/work/work-2.jpg" alt="Example of our cleaning work" loading="lazy" onerror="this.parentNode.classList.add('is-empty');this.remove()" /><span>Photo coming soon</span></div>
-            <div class="work-tile"><img src="assets/work/work-3.jpg" alt="Example of our cleaning work" loading="lazy" onerror="this.parentNode.classList.add('is-empty');this.remove()" /><span>Photo coming soon</span></div>
-            <div class="work-tile"><img src="assets/work/work-4.jpg" alt="Example of our cleaning work" loading="lazy" onerror="this.parentNode.classList.add('is-empty');this.remove()" /><span>Photo coming soon</span></div>
-            <div class="work-tile"><img src="assets/work/work-5.jpg" alt="Example of our cleaning work" loading="lazy" onerror="this.parentNode.classList.add('is-empty');this.remove()" /><span>Photo coming soon</span></div>
-            <div class="work-tile"><img src="assets/work/work-6.jpg" alt="Example of our cleaning work" loading="lazy" onerror="this.parentNode.classList.add('is-empty');this.remove()" /><span>Photo coming soon</span></div>
-          </div>
+    <!-- ============ OUR WORK ============ -->
+    <section class="section work-section" id="work">
+      <div class="container">
+        <h2 class="divider-heading"><span>Our Work</span></h2>
+        <p class="work-intro">Real homes we've cleaned around Ardmore.</p>
+        <div class="ba-grid">
+          <figure class="ba-card">
+            <div class="ba-pair">
+              <div class="ba-shot"><img src="assets/work/oven-before.jpg" width="1000" height="750" loading="lazy" style="object-position:50% 50%" alt="Inside of an oven before cleaning, with grease and burnt-on spots on the floor and door glass" /><span class="ba-tag">Before</span></div>
+              <div class="ba-shot"><img src="assets/work/oven-after.jpg" width="1000" height="750" loading="lazy" style="object-position:50% 50%" alt="The same oven after cleaning, with a clean floor and clear door glass" /><span class="ba-tag is-after">After</span></div>
+            </div>
+            <figcaption>Oven</figcaption>
+          </figure>
+          <figure class="ba-card">
+            <div class="ba-pair">
+              <div class="ba-shot"><img src="assets/work/tub-before.jpg" width="750" height="1000" loading="lazy" style="object-position:50% 50%" alt="Tile ledge beside a bathtub before cleaning, with brown water stains and grime" /><span class="ba-tag">Before</span></div>
+              <div class="ba-shot"><img src="assets/work/tub-after.jpg" width="750" height="1000" loading="lazy" style="object-position:50% 50%" alt="The same tile ledge after cleaning, stains gone" /><span class="ba-tag is-after">After</span></div>
+            </div>
+            <figcaption>Tub surround</figcaption>
+          </figure>
+          <figure class="ba-card">
+            <div class="ba-pair">
+              <div class="ba-shot"><img src="assets/work/shower-before.jpg" width="750" height="1000" loading="lazy" style="object-position:50% 80%" alt="Shower base before cleaning, with soap scum and dirt around the drain" /><span class="ba-tag">Before</span></div>
+              <div class="ba-shot"><img src="assets/work/shower-after.jpg" width="750" height="1000" loading="lazy" style="object-position:50% 80%" alt="The same shower base after cleaning, bright white" /><span class="ba-tag is-after">After</span></div>
+            </div>
+            <figcaption>Shower</figcaption>
+          </figure>
+        </div>
+        <div class="finished-grid">
+          <figure class="finished-shot">
+            <img src="assets/work/living-room.jpg" width="1400" height="1050" loading="lazy" alt="A freshly cleaned living room with leather sofas, a rug and vacuumed floors" />
+            <figcaption>Living room, all done</figcaption>
+          </figure>
+          <figure class="finished-shot">
+            <img src="assets/work/kitchen.jpg" width="1400" height="1050" loading="lazy" alt="A freshly cleaned open kitchen and dining area with clear counters and shining floors" />
+            <figcaption>Kitchen and dining, all done</figcaption>
+          </figure>
         </div>
       </div>
     </section>
