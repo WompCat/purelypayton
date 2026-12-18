@@ -50,7 +50,6 @@ Only use real reviews (for example, copied from the Facebook page with permissio
 
 ## Other TODOs
 
-- Facebook page URL: search `facebook.com/` in `index.html` (two links) and replace with the real page URL.
 
 ## Deploy
 
