@@ -32,11 +32,13 @@ There is no email and no form service. When a customer taps **Request My Quote**
 
 To change the number, edit `data-sms-to` on the `<form>` in `index.html` and `SMS_DISPLAY` in `script.js`.
 
-## Add "Our Work" photos
+## "Our Work" photos
 
-Save up to six photos as `assets/work/work-1.jpg` … `assets/work/work-6.jpg`
-(square-ish, about 800px wide, compressed). Each tile shows "Photo coming soon" until its file exists.
-Update the `alt` text in `index.html` to describe each photo.
+Photos live in `assets/work/` (about 1000px on the long side, compressed).
+In `index.html`, each before/after pair is a `<figure class="ba-card">` inside `.ba-grid`
+(files named `<thing>-before.jpg` / `<thing>-after.jpg`), and single "all done" shots are
+`<figure class="finished-shot">` inside `.finished-grid`. Copy one, change the file names,
+caption and `alt` text.
 
 ## Add reviews
 
