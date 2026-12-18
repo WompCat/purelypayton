@@ -175,8 +175,8 @@
 
         <div class="quote-col" id="quote">
           <h2>Request a Quote</h2>
-          <!-- TODO: replace FORM_ID with the Formspree form ID (see README). -->
-          <form id="quote-form" class="quote-form" action="https://formspree.io/f/FORM_ID" method="POST" novalidate>
+          <!-- Submitting opens the customer's texting app with the request addressed to Payton (see README). -->
+          <form id="quote-form" class="quote-form" data-sms-to="+14054283469" novalidate>
             <div class="form-grid">
               <div class="form-col">
                 <div class="field">
@@ -240,7 +240,6 @@
                 </div>
               </div>
             </div>
-            <input type="hidden" name="_subject" value="New quote request — Purely Payton website" />
             <p class="form-status" role="status" aria-live="polite"></p>
             <div class="form-actions">
               <button type="submit" class="btn">Request My Quote <span aria-hidden="true">→</span></button>
