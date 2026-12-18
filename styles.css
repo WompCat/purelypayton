@@ -151,7 +151,7 @@ a { color: inherit; }
 .check svg { width: 20px; height: 20px; fill: none; stroke: var(--white); stroke-width: 2.6; stroke-linecap: round; stroke-linejoin: round; }
 
 /* Team + work */
-.team-row { display: grid; grid-template-columns: 32fr 30fr 38fr; gap: 36px; align-items: center; }
+.team-row { display: grid; grid-template-columns: 5fr 6fr; gap: 56px; align-items: center; max-width: 1000px; }
 .team-photo { margin: 0 0 22px; position: relative; }
 .team-photo img { width: 100%; aspect-ratio: 4 / 5; object-fit: cover; object-position: 50% 20%; border-radius: var(--radius); }
 .name-pill {
@@ -159,22 +159,34 @@ a { color: inherit; }
   background: var(--white); color: var(--rose); font: 22px/1 var(--serif); white-space: nowrap;
   padding: 10px 26px; border-radius: 999px; box-shadow: 0 6px 18px rgba(184, 61, 106, .16);
 }
-.team-text h2, .work-panel h2, .area-col h2, .quote-col h2 {
+.team-text h2, .area-col h2, .quote-col h2 {
   font-family: var(--serif); font-weight: 400; color: var(--rose); font-size: 34px; line-height: 1.15; margin-bottom: 14px;
 }
 .team-text p { font-size: 15px; }
 .heart-loose { position: static; display: block; width: 120px; height: 100px; margin: 28px auto 0; stroke-width: 1.8; transform: rotate(-6deg); }
 
-.work-panel { background: var(--blush-soft); border-radius: var(--radius); padding: 28px; }
-.work-panel h2 { text-align: center; }
-.work-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 12px; }
-.work-tile { position: relative; aspect-ratio: 1; border-radius: 10px; overflow: hidden; background: var(--blush); }
-.work-tile img { width: 100%; height: 100%; object-fit: cover; }
-.work-tile span { display: none; }
-.work-tile.is-empty {
-  border: 1.5px dashed var(--pink); display: grid; place-items: center; text-align: center; padding: 8px;
+/* Our work: before/after pairs + finished rooms */
+.work-section { background: var(--blush-soft); }
+.work-intro { text-align: center; color: var(--muted); margin: -18px 0 32px; }
+.ba-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 24px; }
+.ba-card, .finished-shot {
+  margin: 0; background: var(--white); border: 1px solid #F3D7DF; border-radius: var(--radius);
+  box-shadow: 0 8px 24px rgba(184, 61, 106, .07); padding: 10px; display: flex; flex-direction: column;
 }
-.work-tile.is-empty span { display: block; font-size: 12px; color: var(--rose); line-height: 1.3; }
+.ba-pair { display: grid; grid-template-columns: 1fr 1fr; gap: 6px; }
+.ba-shot { position: relative; aspect-ratio: 3 / 4; border-radius: 10px; overflow: hidden; background: var(--blush); }
+.ba-shot img { width: 100%; height: 100%; object-fit: cover; display: block; }
+.ba-tag {
+  position: absolute; left: 8px; bottom: 8px; padding: 4px 10px; border-radius: 999px;
+  font-size: 11px; font-weight: 600; letter-spacing: .08em; text-transform: uppercase;
+  background: rgba(31, 31, 31, .72); color: var(--white);
+}
+.ba-tag.is-after { background: var(--pink); }
+.ba-card figcaption, .finished-shot figcaption {
+  text-align: center; font-weight: 600; color: var(--ink); font-size: 15px; padding: 12px 0 4px;
+}
+.finished-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 24px; margin-top: 24px; }
+.finished-shot img { width: 100%; aspect-ratio: 4 / 3; object-fit: cover; border-radius: 10px; display: block; }
 
 /* Reviews */
 .reviews { background: var(--blush); padding: 72px 0; }
@@ -259,9 +271,8 @@ a { color: inherit; }
 
 /* ---------- Responsive ---------- */
 @media (max-width: 1080px) {
-  .team-row { grid-template-columns: 1fr 1fr; }
-  .work-panel { grid-column: 1 / -1; }
-  .work-grid { grid-template-columns: repeat(3, 1fr); }
+  .team-row { gap: 36px; }
+  .ba-grid { gap: 14px; }
   .bottom-row { grid-template-columns: 1fr 1fr; row-gap: 40px; }
   .quote-col { grid-column: 1 / -1; grid-row: 1; border-left: 0 !important; padding: 0 !important; }
   .area-col { padding-left: 0 !important; border-left: 0 !important; }
@@ -315,8 +326,9 @@ a { color: inherit; }
   .team-photo { margin-bottom: 8px; }
   .team-photo img { aspect-ratio: 1; }
   .team-text { text-align: center; }
-  .work-panel { padding: 22px 16px; }
-  .work-grid { grid-template-columns: repeat(2, 1fr); }
+  .work-intro { margin: -12px 0 24px; }
+  .ba-grid, .finished-grid { grid-template-columns: 1fr; gap: 18px; }
+  .finished-grid { margin-top: 18px; }
 
   .bottom-row { grid-template-columns: 1fr; }
   .bottom-row > div { padding: 0 !important; border-left: 0 !important; }
