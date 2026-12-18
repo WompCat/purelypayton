@@ -13,21 +13,24 @@ vercel.json     static hosting config for Vercel
 
 ## Preview locally
 
-Open `index.html` in a browser, or serve the folder (recommended, so the form's `fetch` works):
+Open `index.html` in a browser, or serve the folder:
 
 ```bash
 python3 -m http.server 8000
 # then open http://localhost:8000
 ```
 
-## Set up the quote form (Formspree)
+## How the quote form works (texts Payton)
 
-1. Create a free account at https://formspree.io using **purelypaytoncleans@gmail.com**.
-2. Create a new form. Formspree gives you an ID like `xyzabcd`.
-3. In `index.html`, replace `FORM_ID` in `action="https://formspree.io/f/FORM_ID"` with that ID.
-4. Submit a test request from the live site and confirm the email arrives.
+There is no email and no form service. When a customer taps **Request My Quote**:
 
-Until this is done, submitting the form shows a friendly "please call or text" message.
+- **On a phone**, their texting app opens with a message to Payton, (405) 428-3469, already filled in
+  with their name, phone, email, address, cleaning type, home size, days and message. They just hit Send,
+  so Payton gets a normal text from the customer's own number and can reply straight to it.
+- **On a computer**, the page shows the same message with a **Copy request** button and Payton's number,
+  since most computers can't send texts.
+
+To change the number, edit `data-sms-to` on the `<form>` in `index.html` and `SMS_DISPLAY` in `script.js`.
 
 ## Add "Our Work" photos
 
