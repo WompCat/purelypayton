@@ -59,8 +59,11 @@
   var form = document.getElementById("quote-form");
   if (!form) return;
   var status = form.querySelector(".form-status");
-  var submitBtn = form.querySelector('button[type="submit"]');
-  var ERROR_HTML = 'Sorry, something went wrong sending your request. Please call or text us at <a href="tel:4054283469">(405) 428-3469</a>.';
+  var SMS_TO = form.getAttribute("data-sms-to");
+  var SMS_DISPLAY = "(405) 428-3469";
+  var isIOS = /iPad|iPhone|iPod/.test(navigator.userAgent) ||
+    (navigator.platform === "MacIntel" && navigator.maxTouchPoints > 1);
+  var isPhone = isIOS || /Android|Mobi/i.test(navigator.userAgent);
 
   function fieldError(input) {
     var v = input.value.trim();
@@ -102,29 +105,55 @@
     });
     if (firstBad) { firstBad.focus(); return; }
 
-    submitBtn.disabled = true;
-    var label = submitBtn.innerHTML;
-    submitBtn.textContent = "Sending…";
+    var text = buildText();
+    // iOS wants "&body=", Android and others want "?body=".
+    var href = "sms:" + SMS_TO + (isIOS ? "&" : "?") + "body=" + encodeURIComponent(text);
 
-    fetch(form.action, {
-      method: "POST",
-      body: new FormData(form),
-      headers: { Accept: "application/json" }
-    })
-      .then(function (res) {
-        if (!res.ok) throw new Error("HTTP " + res.status);
-        var thanks = document.createElement("div");
-        thanks.className = "thanks";
-        thanks.setAttribute("role", "status");
-        thanks.setAttribute("tabindex", "-1");
-        thanks.textContent = "Thanks! We'll be in touch soon. 💕";
-        form.replaceWith(thanks);
-        thanks.focus();
-      })
-      .catch(function () {
-        status.innerHTML = ERROR_HTML;
-        submitBtn.disabled = false;
-        submitBtn.innerHTML = label;
+    var thanks = document.createElement("div");
+    thanks.className = "thanks";
+    thanks.setAttribute("role", "status");
+    thanks.setAttribute("tabindex", "-1");
+
+    if (isPhone) {
+      thanks.innerHTML =
+        '<p class="thanks-title">Almost done! Just hit Send. 💕</p>' +
+        '<p class="thanks-note">Your request is ready in your texting app, addressed to Payton. ' +
+        'Didn\'t open? <a class="thanks-link" href="' + href + '">Tap here to text it</a> ' +
+        'or call <a class="thanks-link" href="tel:4054283469">' + SMS_DISPLAY + '</a>.</p>';
+      form.replaceWith(thanks);
+      thanks.focus();
+      window.location.href = href;
+    } else {
+      // Computers usually can't send texts, so show the request ready to copy.
+      thanks.innerHTML =
+        '<p class="thanks-title">Text this to Payton at ' +
+        '<a class="thanks-link" style="white-space:nowrap" href="tel:4054283469">' + SMS_DISPLAY + '</a></p>' +
+        '<textarea class="thanks-text" rows="8" readonly></textarea>' +
+        '<p class="thanks-note"><button type="button" class="btn thanks-copy">Copy request</button></p>';
+      thanks.querySelector(".thanks-text").value = text;
+      var copyBtn = thanks.querySelector(".thanks-copy");
+      copyBtn.addEventListener("click", function () {
+        var ta = thanks.querySelector(".thanks-text");
+        var done = function () { copyBtn.textContent = "Copied! ✓"; };
+        if (navigator.clipboard) navigator.clipboard.writeText(text).then(done, function () { ta.select(); });
+        else { ta.select(); document.execCommand("copy"); done(); }
       });
+      form.replaceWith(thanks);
+      thanks.focus();
+    }
   });
+
+  function buildText() {
+    var v = function (name) { var el = form.elements[name]; return el ? el.value.trim() : ""; };
+    var lines = ["Hi Payton! New quote request from the website:", ""];
+    lines.push("Name: " + v("name"));
+    lines.push("Phone: " + v("phone"));
+    lines.push("Email: " + v("email"));
+    lines.push("Address/Zip: " + v("address"));
+    if (v("cleaning_type")) lines.push("Cleaning: " + v("cleaning_type"));
+    if (v("home_size")) lines.push("Home size: " + v("home_size"));
+    if (v("preferred_days")) lines.push("Preferred days: " + v("preferred_days"));
+    if (v("message")) lines.push("", v("message"));
+    return lines.join("\n");
+  }
 })();
