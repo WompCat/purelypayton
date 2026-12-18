@@ -48,9 +48,6 @@ var REVIEWS = [
 
 Only use real reviews (for example, copied from the Facebook page with permission).
 
-## Other TODOs
-
-
 ## Deploy
 
 ### GitHub Pages
