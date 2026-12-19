@@ -128,6 +128,11 @@
       thanks.innerHTML =
         '<p class="thanks-title">Text this to Payton at ' +
         '<a class="thanks-link" style="white-space:nowrap" href="tel:4054283469">' + SMS_DISPLAY + '</a></p>' +
+        '<div class="thanks-qr" hidden>' +
+          '<div class="thanks-qr-code"></div>' +
+          '<p class="thanks-note">Scan with your phone\'s camera to send it as a text.</p>' +
+        '</div>' +
+        '<p class="thanks-note thanks-or">Or copy it and text it yourself:</p>' +
         '<textarea class="thanks-text" rows="8" readonly></textarea>' +
         '<p class="thanks-note"><button type="button" class="btn thanks-copy">Copy request</button></p>';
       thanks.querySelector(".thanks-text").value = text;
@@ -140,8 +145,32 @@
       });
       form.replaceWith(thanks);
       thanks.focus();
+      showQr(thanks.querySelector(".thanks-qr"), text);
     }
   });
+
+  // QR code that opens the phone's texting app with the request, for desktop visitors.
+  // SMSTO: is the standard QR text-message format read by iPhone and Android cameras.
+  function showQr(box, text) {
+    var draw = function () {
+      try {
+        var qr = qrcode(0, "L");
+        qr.addData("SMSTO:" + SMS_TO + ":" + text, "Byte");
+        qr.make();
+        box.querySelector(".thanks-qr-code").innerHTML =
+          qr.createSvgTag({ cellSize: 4, margin: 2, scalable: true, alt: "QR code to text your request to Payton" });
+        box.hidden = false;
+      } catch (e) { /* message too long or library missing: copy box still works */ }
+    };
+    if (window.qrcode) return draw();
+    var s = document.createElement("script");
+    s.src = "assets/qrcode.min.js?v=20261219b";
+    s.onload = function () {
+      qrcode.stringToBytes = qrcode.stringToBytesFuncs["UTF-8"];
+      draw();
+    };
+    document.head.appendChild(s);
+  }
 
   function buildText() {
     var v = function (name) { var el = form.elements[name]; return el ? el.value.trim() : ""; };
