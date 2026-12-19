@@ -29,8 +29,9 @@ There is no email and no form service. When a customer taps **Request My Quote**
 - **On a phone**, their texting app opens with a message to Payton, (405) 428-3469, already filled in
   with their name, phone, email, address, cleaning type, home size, days and message. They just hit Send,
   so Payton gets a normal text from the customer's own number and can reply straight to it.
-- **On a computer**, the page shows the same message with a **Copy request** button and Payton's number,
-  since most computers can't send texts.
+- **On a computer**, since most computers can't send texts, the page shows a QR code the customer can
+  scan with their phone's camera to open the same text, plus the message with a **Copy request** button.
+  The QR code is made in the browser by `assets/qrcode.min.js` (qrcode-generator, MIT), loaded only then.
 
 To change the number, edit `data-sms-to` on the `<form>` in `index.html` and `SMS_DISPLAY` in `script.js`.
 
