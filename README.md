@@ -9,6 +9,8 @@ styles.css      all styles (design tokens at the top)
 script.js       reviews, mobile menu, quote form
 assets/         photos, favicon, work photos, reference flyer
 vercel.json     static hosting config for Vercel
+wrangler.jsonc  static hosting config for Cloudflare Workers
+.assetsignore   files Cloudflare should not publish
 ```
 
 ## Preview locally
@@ -65,6 +67,10 @@ npx vercel login
 npx vercel --prod     # project name: purely-payton-cleaning, directory ./, no build settings
 ```
 Run `npx vercel --prod` again after any change. Or import the GitHub repo in the Vercel dashboard so every push deploys automatically.
+
+### Cloudflare Workers
+The `purelypaytoncleaning` Worker is connected to this repo with production branch `main`, no build
+command, deploy command `npx wrangler deploy` and root `/`. Every push to `main` deploys automatically.
 
 ## After changing styles.css or script.js
 
