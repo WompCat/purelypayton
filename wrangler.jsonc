@@ -1,0 +1,8 @@
+{
+  // Static site served by Cloudflare Workers (no build step).
+  "name": "purelypaytoncleaning",
+  "compatibility_date": "2026-12-01",
+  "assets": {
+    "directory": "."
+  }
+}
