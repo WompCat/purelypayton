@@ -65,3 +65,9 @@ npx vercel login
 npx vercel --prod     # project name: purely-payton-cleaning, directory ./, no build settings
 ```
 Run `npx vercel --prod` again after any change. Or import the GitHub repo in the Vercel dashboard so every push deploys automatically.
+
+## After changing styles.css or script.js
+
+Bump the `?v=` number on the `styles.css` and `script.js` links in `index.html`
+(for example to today's date). Otherwise browsers that visited before may keep
+showing the old styles.
